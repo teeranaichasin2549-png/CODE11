@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SU Cyber Architect Lab | Digital Media Literacy</title>
+    <link href="https://cdn.jsdelivr.net/gh/lazywasabi/thai-web-fonts@7/fonts/LINESeedSansTH/LINESeedSansTH.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-card" id="main-card">
+        <div class="lang-control">
+            <label class="switch">
+                <input type="checkbox" id="lang-toggle" onclick="toggleLang()">
+                <span class="slider round"><span class="lang-txt-inside">TH / EN</span></span>
+            </label>
+        </div>
+
+        <div class="header"><h4 id="ui-label" style="color: var(--su-green); font-size: 0.7rem; letter-spacing: 2px;"></h4></div>
+
+        <div class="content">
+            <div class="stage active" id="stage0">
+                <h2 id="ui-s0-title" style="text-align: center; margin-top: 20px;">READY TO START?</h2>
+                <span class="desc-text" id="ui-s0-desc" style="text-align: center;">Please select your device to optimize the experience.</span>
+                
+                <div class="device-select-grid">
+                    <div class="device-option" id="opt-phone" onclick="selectDevice('phone')">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">📱</div>
+                        <span id="ui-opt-phone">Smartphone</span>
+                    </div>
+                    <div class="device-option" id="opt-ipad" onclick="selectDevice('ipad')">
+                        <div style="font-size: 2.5rem; margin-bottom: 10px;">📲</div>
+                        <span id="ui-opt-ipad">iPad / Tablet</span>
+                    </div>
+                </div>
+                <button class="btn btn-gold" id="start-lab-btn" disabled onclick="handleNextStage()"></button>
+            </div>
+
+            <div class="stage" id="stage1">
+                <h2 id="ui-s1-title">Link Diagnostic</h2>
+                <span class="desc-text" id="ui-s1-desc">Analyze the URL. You must be correct 3 times in a row.</span>
+                <div class="round-info" id="round-text">ROUND 1 / 3</div>
+                <div class="browser-box" id="browser-box">
+                    <div class="url-bar" id="mock-url">https://www.faceb00k.com/login</div>
+                    <div style="padding:25px; text-align:center;">
+                        <div id="mock-icon" style="font-size: 2rem; margin-bottom: 10px;">👤</div>
+                        <p id="ui-mock-msg" style="font-size:0.85rem; font-weight:bold; color: #333;">Sign in to continue</p>
+                        <div style="height:35px; background: #eee; margin:15px auto; width:80%; border-radius:4px;"></div>
+                    </div>
+                </div>
+                <button class="btn btn-outline" id="ui-real" onclick="handlePhishChoice(false)"></button>
+                <button class="btn btn-outline" id="ui-phish" onclick="handlePhishChoice(true)"></button>
+                <p id="phish-feedback" style="text-align:center; margin-top:10px; font-weight:bold; min-height: 1.5em; font-size: 0.8rem;"></p>
+            </div>
+
+            <div class="stage" id="stage-pass">
+                <h2 id="ui-pass-title">Cyber Architect</h2>
+                <span class="desc-text" id="ui-pass-desc">Build your security layers.</span>
+
+                <div class="progress-wrapper">
+                    <div class="progress-info"><span id="progress-status">Step: 0/0</span></div>
+                    <div class="progress-container"><div class="progress-bar-fill" id="pass-progress-bar"></div></div>
+                </div>
+
+                <input type="text" id="pwd-input" placeholder="..." autocomplete="off">
+                <div id="steps-container">
+                    <div class="step-item active" id="st1"><b id="ui-st1-name">Step 1</b><p id="ui-st1-desc"></p></div>
+                    <div class="step-item" id="st2"><b id="ui-st2-name">Step 2</b><p id="ui-st2-desc"></p></div>
+                    <div class="step-item" id="st3"><b id="ui-st3-name">Step 3</b><p id="ui-st3-desc"></p></div>
+                    <div class="step-item" id="st4"><b id="ui-st4-name">Step 4</b><p id="ui-st4-desc"></p></div>
+                    <div class="step-item" id="st5"><b id="ui-st5-name">Step 5</b><p id="ui-st5-desc"></p></div>
+                    <div class="step-item" id="st6"><b id="ui-st6-name">Step 6</b><p id="ui-st6-desc"></p></div>
+                    <div class="step-item" id="st7"><b id="ui-st7-name">Step 7</b><p id="ui-st7-desc"></p></div>
+                </div>
+                <div class="status-box">
+                    <span id="ui-hack-label" style="font-size:0.6rem; color:#666; letter-spacing:1px;"></span>
+                    <div id="brute-text">IDLE</div>
+                </div>
+            </div>
+
+            <div class="stage" id="stage3">
+                <h2 id="ui-s3-title">System Alert</h2>
+                <div style="background:rgba(255,68,68,0.05); border:2px solid var(--danger); border-radius:15px; padding:25px; text-align:center;">
+                    <div style="font-size:3rem; margin-bottom:15px;">⚠️</div>
+                    <p id="ui-warning-msg" style="font-weight:bold; line-height: 1.6; color: var(--danger);"></p>
+                </div>
+                <button class="btn btn-gold" id="upgrade-btn" style="margin-top:30px;" onclick="handleNextStage()"></button>
+            </div>
+
+            <div class="stage" id="stage-2fa">
+                <h2 id="ui-2fa-title">2FA SHIELD</h2>
+                <div class="round-info" id="game-level-text">LEVEL 1 / 3</div>
+                <span class="desc-text" id="ui-2fa-desc">Authentication required.</span>
+                <div class="game-display">
+                    <span id="game-instruction" style="font-size: 1rem; color: #888; margin-bottom: 5px;"></span>
+                    <span id="game-target">?</span>
+                    <div class="timer-bar" id="timer-bar"></div>
+                </div>
+                <div class="game-grid" id="game-options"></div>
+                <p id="2fa-feedback" style="text-align:center; margin-top:15px; font-weight:bold; font-size: 0.8rem; min-height:1.2em;"></p>
+            </div>
+
+            <div class="stage" id="stage5">
+                <h2 id="ui-s5-title">MISSION COMPLETE</h2>
+                <div id="capture-area">
+                    <div class="cert-box">
+                        <div style="color:var(--su-green); font-weight:bold; font-size: 0.9rem;" id="ui-cert-title">ฉลาดใช้สื่อดิจิทัล (MIDL)</div>
+                        <div id="ui-pass-status" style="font-size:1.4rem; margin:10px 0; color:var(--su-green); border-bottom:1px solid #ddd; padding-bottom: 5px; font-weight: 900;">PASSED</div>
+                        
+                        <div class="level-badge">
+                            <span id="ui-rank-label">RANK:</span>
+                            <span id="ui-rank-value"></span>
+                        </div>
+
+                        <div class="info-grid">
+                            <div class="info-card"><h4 id="midl-1-t">1. เข้าถึง (Access)</h4><p id="midl-1-d"></p></div>
+                            <div class="info-card"><h4 id="midl-2-t">2. วิเคราะห์ (Analyze)</h4><p id="midl-2-d"></p></div>
+                            <div class="info-card"><h4 id="midl-3-t">3. สร้างสรรค์ (Create)</h4><p id="midl-3-d"></p></div>
+                            <div class="info-card"><h4 id="midl-4-t">4. สะท้อนคิด (Reflect)</h4><p id="midl-4-d"></p></div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-gold" id="save-cert-btn" onclick="saveCertificate()"></button>
+                <button class="btn btn-outline" id="restart-btn" onclick="location.reload()"></button>
+            </div>
+
+            <button class="btn btn-gold" id="next-btn" style="display: none;" disabled onclick="handleNextStage()"></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
